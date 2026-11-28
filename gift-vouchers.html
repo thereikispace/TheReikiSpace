@@ -2018,6 +2018,24 @@
         .voucher-card .btn { margin-top: auto; width: 100%; }
         .posted-link { display: block; margin-top: var(--space-sm); font-family: 'Montserrat', sans-serif; font-size: var(--font-size-sm); line-height: 1.6; color: var(--warm-terracotta); text-decoration: underline; text-decoration-color: rgba(193,123,92,0.4); text-underline-offset: 3px; }
         .posted-link:hover { text-decoration-color: var(--warm-terracotta); }
+        .receive-note { margin: var(--space-sm) auto 0; max-width: 260px; font-family: 'Montserrat', sans-serif; font-size: var(--font-size-xs); line-height: 1.55; color: #6B5B4E; text-align: center; }
+        .voucher-ways { max-width: 620px; margin: 0 auto var(--space-xl); padding: 0 var(--space-md); text-align: center; font-family: 'Cormorant', serif; font-size: var(--font-size-lg); line-height: 1.7; color: var(--text-on-cream); }
+        .voucher-ways strong { font-weight: 600; color: var(--deep-brown); }
+        /* Format chooser (JS only; without JS the page falls back to the links above) */
+        .format-chooser { border: 0; padding: 0; margin: 0 auto var(--space-xl); max-width: 760px; text-align: center; scroll-margin-top: 140px; }
+        .format-chooser legend { width: 100%; font-family: 'Cinzel', serif; font-weight: 500; font-size: var(--font-size-xl); color: var(--deep-brown); margin-bottom: var(--space-md); }
+        .format-options { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); }
+        .format-options label { cursor: pointer; }
+        .format-options input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); border: 0; white-space: nowrap; }
+        .format-options span { display: block; padding: 0.7em 1.2em; border: 1.5px solid rgba(184,150,95,0.55); border-radius: 999px; background: var(--cream); font-family: 'Montserrat', sans-serif; font-size: var(--font-size-sm); color: var(--deep-brown); transition: background var(--transition-base), color var(--transition-base), border-color var(--transition-base); }
+        .format-options label:hover span { border-color: var(--gold); }
+        .format-options input:checked + span { background: var(--gold); border-color: var(--gold); color: #fff; }
+        .format-options input:focus-visible + span { outline: 2px solid var(--warm-terracotta); outline-offset: 2px; }
+        @media (max-width: 600px) { .format-options { flex-direction: column; align-items: stretch; max-width: 340px; margin: 0 auto; } }
+        .format-hint { margin: var(--space-md) auto 0; max-width: 560px; font-family: 'Cormorant', serif; font-style: italic; font-size: var(--font-size-lg); line-height: 1.6; color: var(--text-on-cream); }
+        .mode-reminder { font-family: 'Montserrat', sans-serif; font-size: var(--font-size-xs); letter-spacing: 0.04em; color: #6B5B4E; margin: 0 auto var(--space-md); }
+        .mode-reminder a { color: var(--warm-terracotta); }
+        .has-chooser .voucher-ways, .has-chooser .receive-note, .has-chooser .posted-link { display: none; }
         .voucher-ch { max-width: 760px; margin: var(--space-2xl) auto; text-align: center; }
         .voucher-ch h2 { font-family: 'Cinzel', serif; font-weight: 500; font-size: var(--font-size-xl); color: var(--deep-brown); margin-bottom: var(--space-sm); }
         .voucher-ch .ch-lede { font-family: 'Cormorant', serif; font-size: var(--font-size-lg); line-height: 1.75; color: var(--text-on-cream); max-width: 560px; margin: 0 auto var(--space-xl); }
@@ -2095,7 +2113,13 @@
                                 <li>Your name and email address</li>
                                 <li>The recipient&rsquo;s name</li>
                                 <li>Any short gift message you&rsquo;d like included</li>
-                                <li>How you&rsquo;d like the voucher: emailed (add the recipient&rsquo;s email if it should go straight to them), handwritten to collect in Buxton, or for the posted option, the address to send it to</li>
+                                <li>Just the one detail for the option you chose:
+                                    <ul class="voucher-substeps">
+                                        <li><strong>Emailed:</strong> the recipient&rsquo;s email, if it should go straight to them</li>
+                                        <li><strong>Collected:</strong> the word &ldquo;collect&rdquo;, for a handwritten card to pick up in Buxton</li>
+                                        <li><strong>Posted:</strong> the address to send it to</li>
+                                    </ul>
+                                </li>
                             </ul>
                             <p style="margin-top:var(--space-sm); font-size:var(--font-size-base); line-height:1.55;">The note field holds 300 characters, so if your message or address won&rsquo;t fit, just <a href="mailto:thereikispacebuxton@gmail.com" style="color:var(--warm-terracotta); text-decoration:none; border-bottom:1px solid rgba(193,123,92,0.4);">email the details to me</a> instead.</p>
                         </div>
@@ -2105,27 +2129,42 @@
                 </ol>
             </div>
 
+            <p class="voucher-ways"><strong>Three ways to receive your voucher:</strong> an e-voucher by email, a handwritten card to collect in Buxton, or a handwritten card posted for &pound;3 extra.</p>
+
+            <fieldset class="format-chooser" id="voucher-format" hidden>
+                <legend>How would you like the voucher?</legend>
+                <div class="format-options">
+                    <label><input type="radio" name="vformat" value="email" checked><span>E-voucher by email</span></label>
+                    <label><input type="radio" name="vformat" value="collect"><span>Handwritten card, collect in Buxton</span></label>
+                    <label><input type="radio" name="vformat" value="post"><span>Handwritten card, posted (+&pound;3)</span></label>
+                </div>
+                <p class="format-hint" aria-live="polite"></p>
+            </fieldset>
+
             <div class="voucher-cards">
                 <div class="voucher-card">
                     <div class="duration">30 Minutes</div>
                     <div class="price">&pound;35</div>
                     <div class="price-note">Reiki Session</div>
                     <a href="https://pay.sumup.com/b2c/Q3ERKKZS" target="_blank" rel="noopener" class="btn">Gift this session</a>
-                    <a href="https://pay.sumup.com/b2c/QXQC5QDD" target="_blank" rel="noopener" class="posted-link">or have it handwritten and posted (&pound;38) &rarr;</a>
+                    <p class="receive-note">E-voucher by email, or a handwritten card to collect in Buxton</p>
+                    <a href="https://pay.sumup.com/b2c/QXQC5QDD" target="_blank" rel="noopener" class="posted-link">Handwritten card, posted (&pound;38)&nbsp;&rarr;</a>
                 </div>
                 <div class="voucher-card">
                     <div class="duration">45 Minutes</div>
                     <div class="price">&pound;45</div>
                     <div class="price-note">Reiki Session</div>
                     <a href="https://pay.sumup.com/b2c/Q1M3DHE0" target="_blank" rel="noopener" class="btn">Gift this session</a>
-                    <a href="https://pay.sumup.com/b2c/QNFRR0JN" target="_blank" rel="noopener" class="posted-link">or have it handwritten and posted (&pound;48) &rarr;</a>
+                    <p class="receive-note">E-voucher by email, or a handwritten card to collect in Buxton</p>
+                    <a href="https://pay.sumup.com/b2c/QNFRR0JN" target="_blank" rel="noopener" class="posted-link">Handwritten card, posted (&pound;48)&nbsp;&rarr;</a>
                 </div>
                 <div class="voucher-card">
                     <div class="duration">60 Minutes</div>
                     <div class="price">&pound;55</div>
                     <div class="price-note">Reiki Session</div>
                     <a href="https://pay.sumup.com/b2c/QV64V1HJ" target="_blank" rel="noopener" class="btn">Gift this session</a>
-                    <a href="https://pay.sumup.com/b2c/Q2MI8FS6" target="_blank" rel="noopener" class="posted-link">or have it handwritten and posted (&pound;58) &rarr;</a>
+                    <p class="receive-note">E-voucher by email, or a handwritten card to collect in Buxton</p>
+                    <a href="https://pay.sumup.com/b2c/Q2MI8FS6" target="_blank" rel="noopener" class="posted-link">Handwritten card, posted (&pound;58)&nbsp;&rarr;</a>
                 </div>
             </div>
 
@@ -2137,20 +2176,23 @@
             <div class="voucher-ch">
                 <h2>Gift Crystal Healing &amp; Chakra Balancing</h2>
                 <p class="ch-lede">A calm, restorative session where crystals are placed on and around your recipient while Reiki is channelled through each stone, gently rebalancing all seven chakras.</p>
+                <p class="mode-reminder" hidden>Showing: <span class="mode-name"></span> &middot; <a href="#voucher-format">change</a></p>
                 <div class="voucher-cards voucher-cards-2">
                     <div class="voucher-card">
                         <div class="duration">45 Minutes</div>
                         <div class="price">&pound;45</div>
                         <div class="price-note">Crystal Healing</div>
                         <a href="https://pay.sumup.com/b2c/QTUPXQAR" target="_blank" rel="noopener" class="btn">Gift this session</a>
-                        <a href="https://pay.sumup.com/b2c/QGX7ZQM1" target="_blank" rel="noopener" class="posted-link">or have it handwritten and posted (&pound;48) &rarr;</a>
+                    <p class="receive-note">E-voucher by email, or a handwritten card to collect in Buxton</p>
+                        <a href="https://pay.sumup.com/b2c/QGX7ZQM1" target="_blank" rel="noopener" class="posted-link">Handwritten card, posted (&pound;48)&nbsp;&rarr;</a>
                     </div>
                     <div class="voucher-card">
                         <div class="duration">60 Minutes</div>
                         <div class="price">&pound;60</div>
                         <div class="price-note">Crystal Healing</div>
                         <a href="https://pay.sumup.com/b2c/QYTQCGLA" target="_blank" rel="noopener" class="btn">Gift this session</a>
-                        <a href="https://pay.sumup.com/b2c/QJ9AITWS" target="_blank" rel="noopener" class="posted-link">or have it handwritten and posted (&pound;63) &rarr;</a>
+                    <p class="receive-note">E-voucher by email, or a handwritten card to collect in Buxton</p>
+                        <a href="https://pay.sumup.com/b2c/QJ9AITWS" target="_blank" rel="noopener" class="posted-link">Handwritten card, posted (&pound;63)&nbsp;&rarr;</a>
                     </div>
                 </div>
             </div>
@@ -2158,9 +2200,11 @@
             <div class="voucher-course">
                 <h2>Gift a Course of Six</h2>
                 <div class="course-price">&pound;330</div>
+                <p class="mode-reminder" hidden>Showing: <span class="mode-name"></span> &middot; <a href="#voucher-format">change</a></p>
                 <p class="course-lede">For someone who would benefit from more than a single visit, a course of six 60-minute sessions gives the process room to unfold gently over time. It includes a complimentary 30-minute integration session on completion.</p>
                 <a href="https://pay.sumup.com/b2c/QGK4K5S2" target="_blank" rel="noopener" class="btn">Gift this course</a>
-                <a href="https://pay.sumup.com/b2c/QIFESSXB" target="_blank" rel="noopener" class="posted-link">or have it handwritten and posted (&pound;333) &rarr;</a>
+                    <p class="receive-note">E-voucher by email, or a handwritten card to collect in Buxton</p>
+                <a href="https://pay.sumup.com/b2c/QIFESSXB" target="_blank" rel="noopener" class="posted-link">Handwritten card, posted (&pound;333)&nbsp;&rarr;</a>
                 <p class="course-note">As with all gift vouchers, you&rsquo;ll receive a personalised voucher, emailed or handwritten, whichever you prefer. The course itself is then arranged personally, so your recipient simply gets in touch to begin.</p>
             </div>
 
@@ -2169,6 +2213,45 @@
             </div>
         </section>
     </main>
+    <script>
+    (function () {
+        var chooser = document.getElementById('voucher-format');
+        if (!chooser) return;
+        var modes = {
+            email:   { name: 'E-voucher by email', btn: 'Buy e-voucher',
+                       hint: 'At checkout, add the recipient’s email in the note if you’d like it sent straight to them.' },
+            collect: { name: 'Handwritten card, collect in Buxton', btn: 'Buy handwritten card',
+                       hint: 'At checkout, please write “collect” in the note so I know to handwrite your card.' },
+            post:    { name: 'Handwritten card, posted', btn: 'Buy posted card',
+                       hint: 'Prices include £3 postage. At checkout, add the address to send it to in the note.' }
+        };
+        var items = [];
+        document.querySelectorAll('.posted-link').forEach(function (posted) {
+            var box = posted.parentElement;
+            var btn = box.querySelector('.btn');
+            var price = box.querySelector('.price, .course-price');
+            var base = parseInt(price.textContent.replace(/[^0-9]/g, ''), 10);
+            items.push({ btn: btn, price: price, base: base, std: btn.href, post: posted.href });
+        });
+        function apply(mode) {
+            var m = modes[mode];
+            items.forEach(function (it) {
+                var isPost = mode === 'post';
+                it.price.textContent = '£' + (it.base + (isPost ? 3 : 0));
+                it.btn.href = isPost ? it.post : it.std;
+                it.btn.textContent = m.btn;
+            });
+            chooser.querySelector('.format-hint').textContent = m.hint;
+            document.querySelectorAll('.mode-name').forEach(function (s) { s.textContent = m.name; });
+        }
+        chooser.addEventListener('change', function (e) { if (e.target.name === 'vformat') apply(e.target.value); });
+        document.body.classList.add('has-chooser');
+        chooser.hidden = false;
+        document.querySelectorAll('.mode-reminder').forEach(function (r) { r.hidden = false; });
+        var checked = chooser.querySelector('input:checked');
+        apply(checked ? checked.value : 'email');
+    })();
+    </script>
     <div class="sticky-contacts" id="stickyContacts">
         <a href="tel:07588295780" class="contact-btn phone" aria-label="Call Thomas on 07588 295 780" style="background:linear-gradient(135deg,#C17B5C,#A8664A);">
             <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1.2 1.2 0 0 1 1.2-.3c1.3.4 2.7.7 4.1.7a1.2 1.2 0 0 1 1.2 1.2V20a1.2 1.2 0 0 1-1.2 1.2A18 18 0 0 1 2.8 3.2 1.2 1.2 0 0 1 4 2h3.2a1.2 1.2 0 0 1 1.2 1.2c0 1.4.2 2.8.7 4.1a1.2 1.2 0 0 1-.3 1.2Z"/></svg>
