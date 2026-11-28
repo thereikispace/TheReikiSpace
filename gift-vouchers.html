@@ -2036,7 +2036,13 @@
         .mode-reminder { font-family: 'Montserrat', sans-serif; font-size: var(--font-size-xs); letter-spacing: 0.04em; color: #6B5B4E; margin: 0 auto var(--space-md); }
         .mode-reminder a { color: var(--warm-terracotta); }
         .has-chooser .voucher-ways, .has-chooser .receive-note, .has-chooser .posted-link { display: none; }
-        .voucher-group { margin: 0 auto var(--space-3xl, 4rem); }
+        .voucher-group { margin: 0 auto var(--space-3xl, 4rem); scroll-margin-top: 140px; }
+        @media (max-width: 700px) { .voucher-group { scroll-margin-top: 170px; } }
+        .voucher-jump { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-sm) var(--space-md); margin: 0 auto var(--space-2xl); font-family: 'Montserrat', sans-serif; font-size: var(--font-size-sm); letter-spacing: 0.06em; text-transform: uppercase; }
+        .voucher-jump a { color: var(--warm-terracotta); text-decoration: none; border-bottom: 1px solid rgba(193,123,92,0.4); padding-bottom: 2px; }
+        .voucher-jump a:hover { border-bottom-color: var(--warm-terracotta); }
+        .voucher-jump span { color: var(--voucher-accent, var(--gold)); }
+        @media (max-width: 520px) { .voucher-jump { flex-direction: column; } .voucher-jump span { display: none; } }
         .voucher-group-title { font-family: 'Cinzel', serif; font-weight: 500; font-size: clamp(1.5rem, 4vw, 2rem); color: var(--deep-brown); text-align: center; margin: 0 auto var(--space-lg); }
         .voucher-group .voucher-course { margin-top: var(--space-2xl); margin-bottom: 0; }
         .voucher-group .voucher-cards-2 { max-width: 760px; margin-left: auto; margin-right: auto; }
@@ -2106,33 +2112,13 @@
         </section>
 
         <section class="section" style="padding-top:0;">
-            <div class="voucher-how">
-                <h2>How it works</h2>
-                <ol class="voucher-steps">
-                    <li>Choose a session length below and pay securely online.</li>
-                    <li>
-                        <div class="voucher-step-body">At checkout, please include in the note field:
-                            <ul class="voucher-substeps">
-                                <li>Your name and email address</li>
-                                <li>The recipient&rsquo;s name</li>
-                                <li>Any short gift message you&rsquo;d like included</li>
-                                <li>Just the one detail for the option you chose:
-                                    <ul class="voucher-substeps">
-                                        <li><strong>Emailed:</strong> the recipient&rsquo;s email, if it should go straight to them</li>
-                                        <li><strong>Collected:</strong> the word &ldquo;collect&rdquo;, for a handwritten card to pick up in Buxton</li>
-                                        <li><strong>Posted:</strong> the address to send it to</li>
-                                    </ul>
-                                </li>
-                            </ul>
-                            <p style="margin-top:var(--space-sm); font-size:var(--font-size-base); line-height:1.55;">The note field holds 300 characters, so if your message or address won&rsquo;t fit, just <a href="mailto:thereikispacebuxton@gmail.com" style="color:var(--warm-terracotta); text-decoration:none; border-bottom:1px solid rgba(193,123,92,0.4);">email the details to me</a> instead.</p>
-                        </div>
-                    </li>
-                    <li>Within 24 hours, I&rsquo;ll email a personalised gift voucher to you, or directly to your recipient. Handwritten vouchers are usually posted within 48 hours, or ready to collect.</li>
-                    <li>The recipient brings their voucher along to the session, and their time is theirs to enjoy.</li>
-                </ol>
+            <div class="voucher-jump" role="navigation" aria-label="Voucher types">
+                <a href="#reiki-vouchers">Reiki vouchers</a>
+                <span aria-hidden="true">&middot;</span>
+                <a href="#crystal-vouchers">Crystal healing vouchers</a>
             </div>
 
-            <div class="voucher-group" data-voucher-group>
+            <div class="voucher-group" id="reiki-vouchers" data-voucher-group>
                 <h2 class="voucher-group-title">Reiki Gift Vouchers</h2>
 
                 <p class="voucher-ways"><strong>Three ways to receive your voucher:</strong> an e-voucher by email, a handwritten card to collect in Buxton, or a handwritten card posted for &pound;3 extra.</p>
@@ -2185,7 +2171,7 @@
                 </div>
             </div>
 
-            <div class="voucher-group" data-voucher-group>
+            <div class="voucher-group" id="crystal-vouchers" data-voucher-group>
                 <h2 class="voucher-group-title">Crystal Healing Gift Vouchers</h2>
                 <p class="ch-lede">A calm, restorative session where crystals are placed on and around your recipient while Reiki is channelled through each stone, gently rebalancing all seven chakras.</p>
 
@@ -2229,6 +2215,26 @@
                     <a href="https://pay.sumup.com/b2c/Q6180RZX" target="_blank" rel="noopener" class="posted-link">Handwritten card, posted (&pound;363)&nbsp;&rarr;</a>
                     <p class="course-note">As with all gift vouchers, you&rsquo;ll receive a personalised voucher, emailed or handwritten, whichever you prefer. The course itself is then arranged personally, so your recipient simply gets in touch to begin.</p>
                 </div>
+            </div>
+
+            <div class="voucher-how">
+                <h2>How it works</h2>
+                <ol class="voucher-steps">
+                    <li>Choose a voucher and how you&rsquo;d like to receive it, then pay securely online.</li>
+                    <li>
+                        <div class="voucher-step-body">At checkout, please include in the note field:
+                            <ul class="voucher-substeps">
+                                <li>Your name and email address</li>
+                                <li>The recipient&rsquo;s name</li>
+                                <li>Any short gift message you&rsquo;d like included</li>
+                                <li>Plus the detail shown under your chosen option</li>
+                            </ul>
+                            <p style="margin-top:var(--space-sm); font-size:var(--font-size-base); line-height:1.55;">The note field holds 300 characters, so if your message or address won&rsquo;t fit, just <a href="mailto:thereikispacebuxton@gmail.com" style="color:var(--warm-terracotta); text-decoration:none; border-bottom:1px solid rgba(193,123,92,0.4);">email the details to me</a> instead.</p>
+                        </div>
+                    </li>
+                    <li>Within 24 hours, I&rsquo;ll email a personalised gift voucher to you, or directly to your recipient. Handwritten vouchers are usually posted within 48 hours, or ready to collect.</li>
+                    <li>The recipient brings their voucher along to the session, and their time is theirs to enjoy.</li>
+                </ol>
             </div>
 
             <div class="voucher-footnote">
